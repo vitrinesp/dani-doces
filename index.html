@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dani Doces e Bolos · Bolos por encomenda na Mooca</title>
+<meta name="description" content="Bolos de aniversário, bolos de casamento e doces finos por encomenda na Mooca, São Paulo. Monte seu pedido e envie pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --glace:#FBF5F7;
+  --papel:#FFFDF8;
+  --framboesa:#B3264F;
+  --framboesa-escura:#8E1B3D;
+  --pistache:#6F8F5B;
+  --chocolate:#3A2420;
+  --cacau:#7A5A52;
+  --manteiga:#F3D37A;
+  --linha:#E8D9DE;
+  --serif:"Young Serif", Georgia, "Times New Roman", serif;
+  --sans:"Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mao:"Caveat", "Segoe Script", cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{font-family:var(--sans);color:var(--chocolate);background:var(--glace);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--manteiga);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.previa{background:var(--chocolate);color:#F7E9EE;font-size:13px;text-align:center;padding:7px 12px}
+header.topo{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.marca{font-family:var(--serif);font-size:22px;text-decoration:none;letter-spacing:-.01em}
+.marca small{display:block;font-family:var(--sans);font-size:12.5px;color:var(--cacau);letter-spacing:0;margin-top:-2px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:14px 24px;background:var(--framboesa);color:#fff;transition:background .2s}
+.btn:hover{background:var(--framboesa-escura)}
+.btn.claro{background:transparent;color:var(--framboesa);box-shadow:inset 0 0 0 2px var(--framboesa)}
+.btn.claro:hover{background:#fff}
+.btn.peq{padding:10px 18px;font-size:14.5px}
+.btn svg{width:20px;height:20px;flex:none}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:28px 0 64px}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1.04;letter-spacing:-.02em}
+.hero p.lead{font-size:19px;color:var(--cacau);max-width:30em;margin:20px 0 28px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.nota{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:15px;color:var(--cacau)}
+.estrelas{color:#E2A93B;letter-spacing:2px;font-size:17px}
+.bolo-arte{position:relative}
+.bolo-arte svg{width:100%;height:auto}
+.bilhete{position:absolute;right:2%;bottom:6%;background:var(--papel);font-family:var(--mao);font-size:24px;line-height:1.1;padding:12px 16px;border-radius:4px;transform:rotate(4deg);box-shadow:0 10px 24px rgba(58,36,32,.16);color:var(--chocolate)}
+.bilhete b{color:var(--framboesa);font-weight:700}
+section{padding:64px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,42px);line-height:1.1;letter-spacing:-.015em;margin-bottom:12px}
+.sub{color:var(--cacau);max-width:36em;margin-bottom:34px}
+.cardapio{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.item{text-align:left}
+.item .foto{aspect-ratio:4/5;border-radius:120px 120px 18px 18px;overflow:hidden;margin-bottom:14px}
+.item h3{font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:4px}
+.item p{font-size:15px;color:var(--cacau)}
+.item button{margin-top:10px;background:none;border:0;font:inherit;font-weight:700;color:var(--framboesa);cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:p}
+.passo{border-top:2px solid var(--chocolate);padding-top:16px}
+.passo::before{counter-increment:p;content:counter(p);font-family:var(--serif);font-size:44px;line-height:1;color:var(--pistache);display:block;margin-bottom:10px}
+.passo h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.passo p{color:var(--cacau);font-size:15.5px}
+.encomenda{background:linear-gradient(180deg,var(--glace),#F3E6EB)}
+.comanda-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.comanda{background:var(--papel);border-radius:6px;padding:30px 28px 26px;position:relative;box-shadow:0 1px 0 var(--linha),0 22px 50px rgba(58,36,32,.12);background-image:repeating-linear-gradient(transparent,transparent 37px,#EFE3E7 37px,#EFE3E7 38px);background-position:0 92px}
+.comanda::before{content:"";position:absolute;left:0;right:0;top:-10px;height:12px;background:radial-gradient(circle at 8px 12px,transparent 7px,var(--papel) 7.5px) 0 0/16px 12px repeat-x}
+.comanda h3{font-family:var(--mao);font-size:34px;font-weight:700;color:var(--framboesa);line-height:1;margin-bottom:2px}
+.comanda .num{font-size:13px;color:var(--cacau);margin-bottom:18px}
+.campo{margin-bottom:16px}
+.campo>label,.campo>span.rot{display:block;font-weight:600;font-size:14px;margin-bottom:6px}
+.campo select,.campo input{width:100%;font:inherit;font-family:var(--mao);font-size:25px;color:var(--chocolate);background:transparent;border:0;border-bottom:2px dashed #CDB5BE;padding:2px 2px 4px;border-radius:0;appearance:none}
+.campo select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%237A5A52' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px}
+.campo select:focus,.campo input:focus{outline:none;border-bottom-color:var(--framboesa)}
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-block;font-size:14.5px;font-weight:600;padding:8px 14px;border-radius:999px;border:1.5px solid #D9C4CC;background:#fff;cursor:pointer}
+.chips input:checked+span{background:var(--chocolate);border-color:var(--chocolate);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--manteiga);outline-offset:2px}
+.comanda .btn{width:100%;justify-content:center;margin-top:8px}
+.ajuda{font-size:13.5px;color:var(--cacau);text-align:center;margin-top:10px}
+.previa-msg h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.zap{background:#E9DFD5;border-radius:18px;padding:18px;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end}
+.balao{align-self:flex-end;background:#D9FDD3;border-radius:12px 2px 12px 12px;padding:11px 13px;font-size:15px;line-height:1.45;max-width:92%;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.balao .hora{display:block;text-align:right;font-size:11px;color:#6B7B6B;margin-top:4px}
+.previa-msg p.obs{font-size:14.5px;color:var(--cacau);margin-top:14px}
+.infos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.info h3{font-size:16px;font-weight:700;margin-bottom:6px}
+.info p,.info li{color:var(--cacau);font-size:15.5px}
+.info ul{list-style:none}
+.info li{display:flex;justify-content:space-between;max-width:260px;border-bottom:1px dotted #D9C4CC;padding:4px 0}
+footer{background:var(--chocolate);color:#F4E6EA;padding:42px 0 90px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .marca small{color:#CDB3BA}
+.flutuante{display:none}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:10px;padding-top:6px}
+  .bolo-arte{order:-1;max-width:420px;margin:0 auto}
+  .cardapio{grid-template-columns:1fr 1fr;gap:18px}
+  .passos,.infos{grid-template-columns:1fr;gap:22px}
+  .comanda-grid{grid-template-columns:1fr}
+  .duas{grid-template-columns:1fr;gap:0}
+  .comanda{padding:26px 20px 22px}
+  section{padding:48px 0}
+  header.topo .btn{display:none}
+  .flutuante{display:flex;position:fixed;left:14px;right:14px;bottom:14px;z-index:5;justify-content:center;box-shadow:0 10px 30px rgba(58,36,32,.3)}
+}
+</style>
+</head>
+<body>
+<div class="previa">Prévia criada para a Dani Doces e Bolos. As imagens são ilustrativas e vão ser trocadas pelas fotos dos seus bolos.</div>
+
+<div class="wrap">
+<header class="topo">
+  <a class="marca" href="#">Dani Doces e Bolos<small>Confeitaria por encomenda · Mooca</small></a>
+  <a class="btn peq" href="#encomenda">Fazer meu pedido</a>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <h1>Bolos por encomenda, feitos um a um aqui na Mooca.</h1>
+    <p class="lead">Aniversário, casamento ou só vontade de comemorar. Você conta como é a festa e o bolo sai do jeito que você imaginou, com ingrediente bom e acabamento caprichado.</p>
+    <div class="acoes">
+      <a class="btn" href="#encomenda">Fazer meu pedido</a>
+      <a class="btn claro" href="#cardapio">Ver o que eu faço</a>
+    </div>
+    <div class="nota"><span class="estrelas" aria-hidden="true">★★★★★</span><span>Nota 5 no Google, com 19 avaliações</span></div>
+  </div>
+  <div class="bolo-arte">
+    <svg viewBox="0 0 520 460" role="img" aria-label="Ilustração de um bolo decorado com morangos">
+      <ellipse cx="260" cy="420" rx="210" ry="26" fill="#EAD9DF"/>
+      <rect x="70" y="392" width="380" height="18" rx="9" fill="#D9C4CC"/>
+      <path d="M110 250 h300 v130 a14 14 0 0 1-14 14 H124 a14 14 0 0 1-14-14z" fill="#F6D9E2"/>
+      <path d="M110 300 h300" stroke="#E9B6C6" stroke-width="10"/>
+      <path d="M110 345 h300" stroke="#E9B6C6" stroke-width="10"/>
+      <path d="M150 160 h220 v95 H150z" fill="#FBEDF1"/>
+      <path d="M150 205 h220" stroke="#F0C9D5" stroke-width="8"/>
+      <path d="M104 252 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 q20 26 40 0 v-12 H104z" fill="#FFFDF8"/>
+      <path d="M146 162 q18 22 36 0 q18 22 36 0 q18 22 36 0 q18 22 36 0 q18 22 36 0 q18 22 36 0 q10 14 14 0 v-12 H146z" fill="#FFFDF8"/>
+      <g fill="#B3264F">
+        <path d="M196 118 c-16 0-24 18-14 32 c6 9 14 14 14 14 s8-5 14-14 c10-14 2-32-14-32z"/>
+        <path d="M262 104 c-18 0-27 20-16 36 c7 10 16 16 16 16 s9-6 16-16 c11-16 2-36-16-36z"/>
+        <path d="M326 118 c-16 0-24 18-14 32 c6 9 14 14 14 14 s8-5 14-14 c10-14 2-32-14-32z"/>
+      </g>
+      <g fill="#6F8F5B">
+        <path d="M188 116 l8 6 8-6 -8-4z"/><path d="M253 102 l9 7 9-7 -9-5z"/><path d="M318 116 l8 6 8-6 -8-4z"/>
+      </g>
+      <g fill="#FFF6D6" opacity=".9">
+        <circle cx="190" cy="132" r="1.6"/><circle cx="200" cy="140" r="1.6"/><circle cx="256" cy="120" r="1.8"/><circle cx="268" cy="130" r="1.8"/><circle cx="330" cy="134" r="1.6"/>
+      </g>
+      <g fill="#F3D37A"><circle cx="140" cy="322" r="5"/><circle cx="200" cy="322" r="5"/><circle cx="260" cy="322" r="5"/><circle cx="320" cy="322" r="5"/><circle cx="380" cy="322" r="5"/></g>
+    </svg>
+    <div class="bilhete">Ninho com <b>morango</b><br>pra 25 pessoas ♡</div>
+  </div>
+</div>
+</main>
+</div>
+
+<section id="cardapio">
+  <div class="wrap">
+    <h2>O que sai da minha cozinha</h2>
+    <p class="sub">Tudo é feito por encomenda, então cada pedido é pensado pra sua festa. Me chama com antecedência que a gente combina sabor, tamanho e decoração.</p>
+    <div class="cardapio">
+      <div class="item">
+        <div class="foto"><svg viewBox="0 0 200 250" aria-hidden="true"><rect width="200" height="250" fill="#F6D9E2"/><rect x="40" y="120" width="120" height="80" rx="6" fill="#FBEDF1"/><rect x="40" y="150" width="120" height="8" fill="#E9B6C6"/><path d="M36 122 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 24 0 q12 14 24 0 q8 10 8 0 v-8 H36z" fill="#fff"/><path d="M100 88 c-10 0-15 11-9 20 4 6 9 9 9 9s5-3 9-9c6-9 1-20-9-20z" fill="#B3264F"/></svg></div>
+        <h3>Bolo de aniversário</h3>
+        <p>Do bolo simples ao decorado com tema, pra 10 até 80 pessoas.</p>
+        <button type="button" data-produto="Bolo de aniversário">Quero esse</button>
+      </div>
+      <div class="item">
+        <div class="foto"><svg viewBox="0 0 200 250" aria-hidden="true"><rect width="200" height="250" fill="#E4EBDD"/><rect x="58" y="70" width="84" height="44" rx="4" fill="#FFFDF8"/><rect x="48" y="112" width="104" height="48" rx="4" fill="#FFFDF8"/><rect x="38" y="158" width="124" height="52" rx="4" fill="#FFFDF8"/><path d="M38 182 h124" stroke="#DCE6D3" stroke-width="5"/><path d="M48 134 h104" stroke="#DCE6D3" stroke-width="5"/><circle cx="100" cy="64" r="8" fill="#F3D37A"/><path d="M92 64 q-14-10-4-18 M108 64 q14-10 4-18" stroke="#6F8F5B" stroke-width="3" fill="none"/></svg></div>
+        <h3>Casamento e noivado</h3>
+        <p>Bolo em andares e mesa de doces combinando com a decoração.</p>
+        <button type="button" data-produto="Bolo de casamento">Quero esse</button>
+      </div>
+      <div class="item">
+        <div class="foto"><svg viewBox="0 0 200 250" aria-hidden="true"><rect width="200" height="250" fill="#F3E3D8"/><g><circle cx="70" cy="110" r="22" fill="#5A3A31"/><circle cx="130" cy="110" r="22" fill="#B3264F"/><circle cx="70" cy="170" r="22" fill="#F3D37A"/><circle cx="130" cy="170" r="22" fill="#6F8F5B"/></g><g fill="#fff" opacity=".7"><circle cx="64" cy="104" r="2"/><circle cx="76" cy="112" r="2"/><circle cx="124" cy="104" r="2"/><circle cx="136" cy="114" r="2"/><circle cx="66" cy="166" r="2"/><circle cx="126" cy="164" r="2"/></g></svg></div>
+        <h3>Doces finos</h3>
+        <p>Brigadeiros gourmet e docinhos de festa, por cento.</p>
+        <button type="button" data-produto="Doces finos (cento)">Quero esse</button>
+      </div>
+      <div class="item">
+        <div class="foto"><svg viewBox="0 0 200 250" aria-hidden="true"><rect width="200" height="250" fill="#EFE0E6"/><path d="M50 150 h100 l-10 50 H60z" fill="#FFFDF8"/><path d="M50 150 q50-60 100 0z" fill="#F6D9E2"/><path d="M58 172 h84" stroke="#B3264F" stroke-width="6"/><circle cx="100" cy="102" r="9" fill="#B3264F"/></svg></div>
+        <h3>Sobremesas</h3>
+        <p>Pavês, tortas e potes pra sobremesa do almoço de domingo.</p>
+        <button type="button" data-produto="Sobremesa">Quero esse</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Como funciona a encomenda</h2>
+    <p class="sub">Pra garantir sua data, o ideal é pedir com pelo menos uma semana de antecedência.</p>
+    <div class="passos">
+      <div class="passo"><h3>Você me conta a festa</h3><p>Preenche a comanda aqui embaixo com a data, o número de pessoas e o sabor. Ela chega direto no meu WhatsApp.</p></div>
+      <div class="passo"><h3>A gente acerta os detalhes</h3><p>Combino com você a decoração, o valor e a forma de pagamento. Se tiver uma foto de referência, pode mandar.</p></div>
+      <div class="passo"><h3>Retira ou recebe em casa</h3><p>Você retira na Mooca no horário combinado ou recebe por entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="encomenda" id="encomenda">
+  <div class="wrap">
+    <h2>Monte seu pedido</h2>
+    <p class="sub">Preencha do seu jeito. No fim, o pedido abre no WhatsApp já escrito, e é só enviar.</p>
+    <div class="comanda-grid">
+      <form class="comanda" id="comanda" novalidate>
+        <h3>Encomenda</h3>
+        <div class="num">Dani Doces e Bolos · Mooca</div>
+        <div class="campo">
+          <label for="produto">O que você quer</label>
+          <select id="produto">
+            <option>Bolo de aniversário</option>
+            <option>Bolo de casamento</option>
+            <option>Doces finos (cento)</option>
+            <option>Sobremesa</option>
+          </select>
+        </div>
+        <div class="duas">
+          <div class="campo">
+            <label for="pessoas">Pra quantas pessoas</label>
+            <select id="pessoas">
+              <option>10 pessoas</option><option>15 pessoas</option><option>20 pessoas</option><option selected>25 pessoas</option><option>30 pessoas</option><option>40 pessoas</option><option>50 pessoas</option><option>Mais de 50</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="data">Data da festa</label>
+            <input id="data" type="date">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="sabor">Sabor</label>
+          <select id="sabor">
+            <option>Ninho com morango</option><option>Brigadeiro</option><option>Prestígio</option><option>Doce de leite com nozes</option><option>Abacaxi com coco</option><option>Ainda não sei, quero sugestões</option>
+          </select>
+        </div>
+        <div class="campo">
+          <span class="rot" id="rot-entrega">Como prefere receber</span>
+          <div class="chips" role="radiogroup" aria-labelledby="rot-entrega">
+            <label><input type="radio" name="entrega" value="Vou retirar na Mooca" checked><span>Vou retirar</span></label>
+            <label><input type="radio" name="entrega" value="Quero entrega" ><span>Quero entrega</span></label>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="nome">Seu nome</label>
+          <input id="nome" type="text" autocomplete="given-name" placeholder="Como posso te chamar">
+        </div>
+        <a class="btn" id="enviar" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.7 2.6 4.1 3.6 1.5.7 2.1.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          Enviar pedido no WhatsApp
+        </a>
+        <p class="ajuda">O valor é combinado na conversa, de acordo com o tamanho e a decoração.</p>
+      </form>
+      <div class="previa-msg">
+        <h3>É assim que o pedido chega pra mim</h3>
+        <div class="zap"><div class="balao" id="balao"></div></div>
+        <p class="obs">Sem formulário escondido, sem cadastro. Você manda pelo seu próprio WhatsApp e eu respondo por lá.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap infos">
+    <div class="info">
+      <h3>Horário de atendimento</h3>
+      <ul>
+        <li><span>Segunda a sexta</span><span>7h às 17h</span></li>
+        <li><span>Sábado</span><span>7h às 13h</span></li>
+        <li><span>Domingo</span><span>fechado</span></li>
+      </ul>
+    </div>
+    <div class="info">
+      <h3>Retirada e entrega</h3>
+      <p>Atendo só com encomenda. A retirada é na Mooca, com horário marcado, e também faço entrega.</p>
+    </div>
+    <div class="info">
+      <h3>Pagamento</h3>
+      <p>Aceito cartão de crédito, débito e pagamento por aproximação.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="marca">Dani Doces e Bolos<small>Confeitaria por encomenda · Mooca, São Paulo</small></div>
+    <a class="btn" href="https://wa.me/5511932334349" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+  </div>
+</footer>
+
+<a class="btn flutuante" href="#encomenda">Fazer meu pedido</a>
+
+<script>
+(function(){
+  var fone = "5511932334349";
+  var $ = function(id){return document.getElementById(id)};
+  var data = $("data");
+  try{ var d=new Date(); d.setDate(d.getDate()+12); data.value=d.toISOString().slice(0,10); }catch(e){}
+  function dataBR(v){ if(!v) return "a combinar"; var p=v.split("-"); return p[2]+"/"+p[1]; }
+  function texto(){
+    var nome = $("nome").value.trim();
+    var ent = document.querySelector('input[name="entrega"]:checked').value;
+    var linhas = [
+      "Oi, Dani! " + (nome ? "Aqui é " + nome + ". " : "") + "Vi seu site e queria encomendar:",
+      "• " + $("produto").value,
+      "• " + $("pessoas").value,
+      "• Sabor: " + $("sabor").value,
+      "• Data: " + dataBR(data.value),
+      "• " + ent
+    ];
+    return linhas.join("\n");
+  }
+  function atualiza(){
+    var t = texto();
+    var h = new Date(); var hh = ("0"+h.getHours()).slice(-2)+":"+("0"+h.getMinutes()).slice(-2);
+    $("balao").textContent = t;
+    var s = document.createElement("span"); s.className="hora"; s.textContent = hh + " ✓✓"; $("balao").appendChild(s);
+    $("enviar").href = "https://wa.me/" + fone + "?text=" + encodeURIComponent(t);
+  }
+  ["produto","pessoas","sabor","data","nome"].forEach(function(id){ $(id).addEventListener("input",atualiza); $(id).addEventListener("change",atualiza); });
+  document.querySelectorAll('input[name="entrega"]').forEach(function(r){ r.addEventListener("change",atualiza); });
+  document.querySelectorAll("[data-produto]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=b.getAttribute("data-produto"), sel=$("produto");
+      for(var i=0;i<sel.options.length;i++){ if(sel.options[i].text===p) sel.selectedIndex=i; }
+      atualiza(); document.getElementById("encomenda").scrollIntoView();
+      sel.focus({preventScroll:true});
+    });
+  });
+  atualiza();
+})();
+</script>
+</body>
+</html>
